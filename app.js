@@ -114,6 +114,11 @@ async function loadEvents() {
     if (events.length === 0) {
       eventList.textContent = "No events yet. Create the first one!";
       return;
+    } else {
+      eventNumber.content = '(${events.length})'
+      for (const event of events) {
+        eventList.append(createEventElement(event));
+      }
     }
 
     for (const event of events) {
